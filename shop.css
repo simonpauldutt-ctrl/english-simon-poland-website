@@ -7,7 +7,7 @@
   color: #080c11;
   background: #e3c184;
   text-decoration: none;
-  font: 700 14px Georgia, serif;
+  font: 600 14px 'Cormorant Garamond', Georgia, serif;
   letter-spacing: .08em;
 }
 .shop-nav-link:hover { background: #f3d9a8; }
