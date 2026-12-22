@@ -1,0 +1,99 @@
+.shop-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  color: #080c11;
+  background: #e3c184;
+  text-decoration: none;
+  font: 700 14px Georgia, serif;
+  letter-spacing: .08em;
+}
+.shop-nav-link:hover { background: #f3d9a8; }
+.nav .shop-nav-link { margin-left: auto; }
+.nav .shop-nav-link + .header-contact { margin-left: 0; }
+.shop-page { background: #0a0a0b; color: #f0e7d8; }
+.shop-page header { background: #0b0b0c; }
+.shop-page a:focus-visible, .shop-page button:focus-visible, .shop-nav-link:focus-visible {
+  outline: 2px solid #f3d9a8;
+  outline-offset: 4px;
+}
+.shop-banner {
+  padding: clamp(68px, 11vw, 128px) 0;
+  background: linear-gradient(90deg, #090909ed 10%, #09090970 72%),
+    linear-gradient(0deg, #0a0a0b 0%, transparent 55%),
+    url('assets/london-hero.webp') center 53% / cover;
+  border-bottom: 1px solid #9a77394d;
+}
+.shop-page h1, .shop-page h2 {
+  color: #f3d9a8;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+}
+.shop-page h1 { font-size: clamp(44px, 7vw, 80px); margin: 0 0 16px; }
+.shop-banner p { max-width: 430px; margin: 0; }
+.shop-catalogue {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 374px));
+  gap: 24px;
+  padding-block: 36px 68px;
+}
+.shop-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid #9a773973;
+  background: #15120f;
+}
+.shop-cover-link, .shop-cover-link img, .shop-product-cover img { display: block; width: 100%; height: auto; }
+.shop-card-copy { padding: clamp(20px, 4vw, 28px); }
+.shop-card h2 { font-size: 39px; margin: 8px 0 12px; }
+.shop-format { color: #dab87a; font-size: 12px; letter-spacing: .12em; font-weight: 700; }
+.shop-page .shop-price { color: #f3d9a8; font: 700 34px/1.1 'Cormorant Garamond', Georgia, serif; margin: 18px 0; }
+.shop-page .button { min-height: 44px; }
+.shop-detail { padding-block: 26px 72px; }
+.shop-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 12px;
+  color: #edcc91;
+  text-underline-offset: 4px;
+}
+.shop-product {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(26px, 6vw, 80px);
+}
+.shop-product-cover { margin: 0; border: 1px solid #a2793c; }
+.shop-product-copy { min-width: 0; }
+.shop-product-copy h1 { margin-top: 10px; }
+.shop-product-copy h2 { font-size: 32px; margin: 28px 0 12px; }
+.shop-product-copy ul { padding-inline-start: 1.2em; }
+.shop-product-copy li { margin-bottom: .45em; }
+.shop-lead { color: #edcc91; font-size: clamp(19px, 3vw, 24px); }
+.shop-price-panel { border-top: 1px solid #9a773973; margin-top: 26px; }
+.shop-availability { color: #e5d4ba; }
+.shop-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-block: 22px;
+  border-top: 1px solid #9a773973;
+  font-size: 12px;
+  letter-spacing: .09em;
+  color: #d7bc8c;
+}
+@media (max-width: 700px) {
+  .shop-product { grid-template-columns: 1fr; }
+  .shop-product-cover { width: min(100%, 430px); }
+}
+@media (max-width: 500px) {
+  header .nav { grid-template-columns: auto auto minmax(0, 1fr); }
+  header .nav .shop-nav-link { grid-column: 1; margin: 0; }
+  header .nav .header-contact { grid-column: 2; justify-self: start; min-height: 44px; display: inline-flex; align-items: center; }
+  header .nav .language { grid-column: 3; min-height: 44px; }
+}
