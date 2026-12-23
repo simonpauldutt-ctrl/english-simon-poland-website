@@ -34,6 +34,7 @@
 }
 .shop-page h1 { font-size: clamp(44px, 7vw, 80px); margin: 0 0 16px; }
 .shop-banner p { max-width: 52ch; margin: 0; }
+.shop-banner p + p { margin-top: 12px; }
 .shop-catalogue {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 374px));
