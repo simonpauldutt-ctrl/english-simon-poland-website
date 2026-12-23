@@ -37,7 +37,7 @@
 .shop-banner p + p { margin-top: 12px; }
 .shop-catalogue {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 374px));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   padding-block: 36px 68px;
 }
@@ -119,4 +119,11 @@
     margin: 0;
     padding-inline: 8px;
   }
+}
+
+@media (max-width: 900px) {
+  .shop-catalogue { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .shop-catalogue { grid-template-columns: minmax(0, 1fr); }
 }
