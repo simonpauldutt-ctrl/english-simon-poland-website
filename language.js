@@ -4,6 +4,9 @@ let current = query.get('lang') === 'en' ? 'en' : 'pl';
 
 function applyLanguage() {
   document.documentElement.lang = current;
+  document.querySelectorAll('[data-page-language]').forEach(section => {
+    section.hidden = section.dataset.pageLanguage !== current;
+  });
   document.querySelectorAll('[data-pl][data-en]').forEach(element => {
     element.textContent = element.dataset[current];
   });
