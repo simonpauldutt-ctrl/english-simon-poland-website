@@ -9,6 +9,12 @@ function applyLanguage() {
   });
   document.querySelectorAll('[data-language-link]').forEach(link => {
     const href = link.getAttribute('href');
+    if (link.hasAttribute('data-checkout-link')) {
+      const checkout = new URL(href);
+      checkout.searchParams.set('lang', current);
+      link.setAttribute('href', checkout.href);
+      return;
+    }
     const [path, fragment] = href.split('#');
     link.setAttribute('href', path.split('?')[0] + (current === 'en' ? '?lang=en' : '') + (fragment ? '#' + fragment : ''));
   });
