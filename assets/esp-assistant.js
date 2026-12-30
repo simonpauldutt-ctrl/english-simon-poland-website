@@ -27,10 +27,52 @@ function add(text,kind) {
   get('messages').scrollTop = get('messages').scrollHeight;
   return p;
 }
+
+const products = {
+  travel: ['travel-without-panic', 'Travel Without Panic!'],
+  calls: ['phone-calls-without-panic', 'Phone Calls Without Panic!'],
+  meetings: ['meetings-without-panic', 'Meetings Without Panic!']
+};
+function openEnquiry(packageName) {
+  const button = document.querySelector('.programme-open[data-package="' + packageName + '"]');
+  const dialog = document.getElementById('individual-dialog');
+  if (!button || !dialog) return;
+  toggle(false);
+  button.click();
+  const form = dialog.querySelector('form');
+  if (!dialog.open || !form) return;
+  const attribute = event => event.formData.set('lead_assisted_by','esp_assistant');
+  form.addEventListener('formdata', attribute);
+  dialog.addEventListener('close', () => form.removeEventListener('formdata', attribute), {once:true});
+}
+function addAction(action, message) {
+  const product = Object.hasOwn(products, action) ? products[action] : null;
+  let control;
+  if (product) {
+    control = document.createElement('a');
+    const url = new URL('/sklep/' + product[0] + '/', location.origin);
+    url.searchParams.set('utm_source','esp_assistant');
+    url.searchParams.set('utm_medium','chat');
+    url.searchParams.set('utm_campaign','digital_guides');
+    if (locale === 'en') url.searchParams.set('lang','en');
+    control.href = url.href;
+    control.textContent = product[1] + ' · 39 PLN';
+  } else if (['standard','flexible','intensive'].includes(action)) {
+    control = document.createElement('button');
+    control.type = 'button';
+    control.textContent = (locale === 'pl' ? 'Zapytaj o ' : 'Enquire about ') + action.toUpperCase();
+    control.addEventListener('click', () => openEnquiry(action.toUpperCase()));
+  } else return;
+  control.style.cssText = 'display:block;margin-top:.5em;color:#0b0b0c;text-decoration:underline;font:inherit;background:transparent;border:0;padding:0;cursor:pointer;text-align:left';
+  message.append(control);
+  get('messages').scrollTop = get('messages').scrollHeight;
+}
+
 const greeting = add('', 'assistant');
 function language() {
   const strings = copy[locale];
   get('chat').lang = locale;
+  get('messages').setAttribute('aria-label', locale === 'pl' ? 'Rozmowa' : 'Conversation');
   labels.forEach((id,i)=> id === 'close' ? get(id).setAttribute('aria-label',strings[i]) : get(id).textContent=strings[i]);
   get('language').textContent = locale === 'pl' ? 'EN' : 'PL';
   greeting.textContent = strings[9];
@@ -73,7 +115,7 @@ root.querySelector('form').addEventListener('submit',async e=>{
     if (!r.ok || typeof result.reply !== 'string') throw Error();
     transcript.push(recent.at(-1),{role:'assistant',content:result.reply});
     if (transcript.length>6) transcript.splice(0,transcript.length-6);
-    add(result.reply,'assistant');
+    addAction(result.action, add(result.reply,'assistant'));
     input.value='';
   } catch {
     add(copy[locale][10],'assistant');
