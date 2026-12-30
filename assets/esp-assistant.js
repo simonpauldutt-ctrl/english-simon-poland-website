@@ -45,6 +45,14 @@ function openEnquiry(packageName) {
   form.addEventListener('formdata', attribute);
   dialog.addEventListener('close', () => form.removeEventListener('formdata', attribute), {once:true});
 }
+function recommendation(result) {
+  if (Object.hasOwn(products, result.action) || ['standard','flexible','intensive'].includes(result.action)) return result.action;
+  const guides = Object.entries(products).filter(([, [, title]]) => result.reply.toLowerCase().includes(title.toLowerCase()));
+  const packages = [...new Set((result.reply.match(/\b(?:STANDARD|FLEXIBLE|INTENSIVE)\b/g) || []).map(name => name.toLowerCase()))];
+  if (guides.length === 1 && /polecam|poradnik[^.]{0,80}(?:pomoże|przygotowan)|recommend|would (?:help|be)|best fit/i.test(result.reply)) return guides[0][0];
+  if (packages.length === 1 && /formularz|enquiry form|inquiry form/i.test(result.reply)) return packages[0];
+  return null;
+}
 function addAction(action, message) {
   const product = Object.hasOwn(products, action) ? products[action] : null;
   let control;
@@ -115,7 +123,7 @@ root.querySelector('form').addEventListener('submit',async e=>{
     if (!r.ok || typeof result.reply !== 'string') throw Error();
     transcript.push(recent.at(-1),{role:'assistant',content:result.reply});
     if (transcript.length>6) transcript.splice(0,transcript.length-6);
-    addAction(result.action, add(result.reply,'assistant'));
+    addAction(recommendation(result), add(result.reply,'assistant'));
     input.value='';
   } catch {
     add(copy[locale][10],'assistant');
