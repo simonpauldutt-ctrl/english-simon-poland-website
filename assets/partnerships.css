@@ -70,7 +70,13 @@
     min-width: 0;
     justify-self: start;
   }
-  header .nav.site-navigation .brand-title { white-space: normal; }
+  header .nav.site-navigation .brand { gap: clamp(5px, 1.8vw, 10px); }
+  header .nav.site-navigation .brand-title {
+    white-space: nowrap;
+    font-size: clamp(8px, 2.45vw, 13px);
+    letter-spacing: .025em;
+  }
+  header .nav.site-navigation .brand-title span { font-size: .82em; }
   header .nav.site-navigation .language {
     grid-area: 1 / 2;
     order: 0;
