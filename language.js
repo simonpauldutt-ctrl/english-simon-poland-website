@@ -32,9 +32,15 @@ switcher.addEventListener('click', () => {
 
 const localContactTab = document.querySelector('.site-navigation .site-nav-links a[href="#contact"]');
 if (localContactTab) {
+  const localHomeTab = document.querySelector('.site-navigation .shop-home-link[href="#home"]');
   function markContactTab() {
-    if (location.hash === '#contact') localContactTab.setAttribute('aria-current', 'location');
-    else localContactTab.removeAttribute('aria-current');
+    if (location.hash === '#contact') {
+      localContactTab.setAttribute('aria-current', 'location');
+      localHomeTab?.removeAttribute('aria-current');
+    } else {
+      localContactTab.removeAttribute('aria-current');
+      localHomeTab?.setAttribute('aria-current', 'page');
+    }
   }
   markContactTab();
   window.addEventListener('hashchange', markContactTab);
