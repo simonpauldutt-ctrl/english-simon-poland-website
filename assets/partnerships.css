@@ -1,0 +1,52 @@
+.partnerships-nav .partnerships-nav-link {
+  margin-left: 0;
+  white-space: nowrap;
+}
+.partnerships-nav .partnerships-nav-link[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.partnerships-banner .button { margin-top: 1.5rem; min-height: 44px; }
+.partnerships-story > p { max-width: 70ch; }
+.partnerships-columns { gap: clamp(14px, 3vw, 32px); }
+.partnerships-columns h2 { font-size: clamp(28px, 4vw, 42px); }
+.partnerships-page li + li { margin-top: .35rem; }
+.partnerships-total strong, .partnerships-count {
+  color: #edcc91;
+  font: 700 clamp(38px, 8vw, 64px)/1.1 'Cormorant Garamond', Georgia, serif;
+}
+.partnerships-count { margin: .25em 0 0; }
+.partnerships-columns a { color: #edcc91; text-underline-offset: .25em; }
+.partnerships-enquiry { max-width: 760px; }
+.partnerships-enquiry form { margin-top: 1.5rem; }
+.partnerships-enquiry form[hidden] { display: none; }
+.partnerships-enquiry form > * { min-width: 0; }
+.partnerships-enquiry summary { min-height: 44px; cursor: pointer; }
+#enquiry { scroll-margin-top: 9rem; }
+@media (max-width: 740px) {
+  header .partnerships-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  header .partnerships-nav .brand { grid-area: 1 / 1 / 2 / -1; }
+  header .partnerships-nav .shop-nav-link { grid-area: 2 / 1; margin: 0; }
+  header .partnerships-nav .partnerships-nav-link { grid-area: 2 / 2; }
+  header .partnerships-nav .header-contact:not(.partnerships-nav-link) { grid-area: 2 / 3; }
+  header .partnerships-nav .language { grid-area: 2 / 4; }
+  header .partnerships-nav .shop-nav-link,
+  header .partnerships-nav .header-contact,
+  header .partnerships-nav .language {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: stretch;
+    min-height: 44px;
+    margin: 0;
+    padding-inline: 3px;
+    font-size: clamp(10px, 3vw, 13px);
+  }
+}
+@media (max-width: 600px) {
+  .partnerships-page .partnerships-columns { grid-template-columns: minmax(0, 1fr); }
+}

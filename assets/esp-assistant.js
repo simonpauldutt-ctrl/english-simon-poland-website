@@ -76,6 +76,34 @@ function addAction(action, message) {
   get('messages').scrollTop = get('messages').scrollHeight;
 }
 
+
+let partnershipContext = false;
+function partnershipReply(message) {
+  const request = /sponsor(?:ship|ed|ing|owan|ing)?|reklam|współprac|wspolprac|paid (?:promo|partnership|campaign)|commercial (?:partner|opportunit)|brand (?:deal|partner|collab)|partner with|collaborat|advertis|prom(?:ote|otion|ować|ocj).{0,30}(?:business|firm|brand|restaurant|hotel|facebook|tiktok|venue)|(?:facebook|tiktok).{0,22}(?:promo|reklam)/i;
+  const followup = /price|pricing|how much|cost|rate|cena|koszt|stawka|ile (?:to |za )|views|guarantee|wyświetle|gwaranc|review|recenzj|next step|co dalej|contact|kontakt|formularz|where.{0,15}send|gdzie.{0,15}wysł/i;
+  const explicitCoaching = /coaching (?:session|package)|coachingow|lekcj|angielsk|initial assessment/i;
+  if (!request.test(message) && !(partnershipContext && followup.test(message) && !explicitCoaching.test(message))) {
+    partnershipContext = false;
+    return false;
+  }
+  partnershipContext = true;
+  const polish = /[ąćęłńóśźż]|reklam|chcę|chce|proszę|ile|koszt|promocj|wspolprac/i.test(message);
+  const english = /\b(?:how|what|can|could|would|your|our|want|interested|advertising|sponsorship|partnership)\b/i.test(message);
+  const responseLanguage = polish ? 'pl' : english ? 'en' : locale;
+  const pl = responseLanguage === 'pl';
+  const reply = pl
+    ? 'Simon rozpatruje propozycje sponsorowanych filmów na Facebooku i TikToku, kampanii na obu platformach, wizyt i relacji z firm, promocji turystycznej oraz dłuższych współprac z markami. Każdą propozycję omawia indywidualnie. W formularzu podaj dane kontaktowe i opisz, co chcesz osiągnąć.'
+    : 'Simon considers sponsored videos on Facebook and TikTok, cross-platform campaigns, business visits, tourism promotion and longer-term brand partnerships. He discusses each proposal individually. Use the form to share your contact details and tell Simon what you’d like to achieve.';
+  const bubble = add(reply, 'assistant');
+  const action = document.createElement('a');
+  action.href = '/wspolpraca/' + (pl ? '' : '?lang=en') + '#enquiry';
+  action.textContent = pl ? 'Współpraca · formularz' : 'Work With Me · enquiry form';
+  action.style.cssText = 'display:block;margin-top:.5em;color:inherit;text-decoration:underline';
+  bubble.append(action);
+  get('messages').scrollTop = get('messages').scrollHeight;
+  return true;
+}
+
 const greeting = add('', 'assistant');
 function language() {
   const strings = copy[locale];
@@ -108,6 +136,7 @@ root.querySelector('form').addEventListener('submit',async e=>{
   if (!message || get('send').disabled) return;
   if (/[^\s@]+@[^\s@]+\.[^\s@]+|(?:\d[ .()+-]*){9,}/u.test(message)) { add(copy[locale][11],'assistant'); return; }
   const visitor=add(message,'visitor');
+  if (partnershipReply(message)) { input.value=''; return; }
   get('send').disabled=true;
   const pending = add(locale === 'pl' ? 'ESP Assistant pisze…' : 'ESP Assistant is typing…','assistant');
   const recent = [...transcript.slice(-6),{role:'user',content:message}];
