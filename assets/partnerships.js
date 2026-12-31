@@ -47,13 +47,15 @@ form.addEventListener('submit', async event => {
 });
 
 const audience = document.querySelector('.partnerships-total')?.closest('section');
-if (audience && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+const challenge = document.querySelector('[data-audience-counter]');
+function observeCounters(target, selector, threshold) {
+  if (!target || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const observer = new IntersectionObserver(entries => {
     if (!entries.some(entry => entry.isIntersecting)) return;
     observer.disconnect();
 
     const language = document.documentElement.lang;
-    const counters = Array.from(audience.querySelectorAll('.partnerships-total strong, .partnerships-count'), element => ({
+    const counters = Array.from(target.querySelectorAll(selector), element => ({
       element,
       finalText: element.textContent,
       total: Number(element.textContent.replace(/\D/g, ''))
@@ -72,6 +74,8 @@ if (audience && 'IntersectionObserver' in window && !matchMedia('(prefers-reduce
       if (progress < 1) requestAnimationFrame(countUp);
     }
     requestAnimationFrame(countUp);
-  }, {threshold: 0.15});
-  observer.observe(audience);
+  }, {threshold});
+  observer.observe(target);
 }
+observeCounters(audience, '.partnerships-total strong, .partnerships-count', 0.15);
+observeCounters(challenge, '[data-counter-value]', 0.35);

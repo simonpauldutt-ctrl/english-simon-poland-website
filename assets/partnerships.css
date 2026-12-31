@@ -59,3 +59,19 @@
   }
   html[lang="en"] .partnerships-nav-link span { inline-size: min-content; }
 }
+
+.partnerships-challenge { margin-block: 1.5rem; }
+.partnerships-challenge h3 { margin-top: 0; }
+.partnerships-challenge strong {
+  color: #edcc91;
+  font: 700 clamp(38px, 8vw, 64px)/1.1 'Cormorant Garamond', Georgia, serif;
+  font-variant-numeric: tabular-nums;
+}
+.partnerships-challenge meter {
+  display: block;
+  width: 100%;
+  height: 14px;
+  accent-color: #edcc91;
+}
+.partnerships-challenge meter::-webkit-meter-optimum-value { background: #edcc91; }
+.partnerships-challenge meter::-moz-meter-bar { background: #edcc91; }
