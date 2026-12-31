@@ -5,7 +5,8 @@ root.innerHTML = "<style>:host{z-index:2147482000;position:fixed;color:#f7ecdb;c
 document.body.append(host);
 const get = id => root.getElementById(id);
 const transcript = [];
-let locale = 'pl';
+let locale = document.documentElement.lang === 'en' ? 'en' : 'pl';
+let languageChosenInChat = false;
 const copy = {
   pl: ['ESP Assistant','Porozmawiaj z ESP','Zamknij','Film Simona','Coaching i zapytania','Sklep','Twoja wiadomość','Wyślij',
     'Jestem wirtualnym asystentem English Simon Poland. Odpowiadam z pomocą sztucznej inteligencji. Nie podawaj danych osobowych ani płatniczych.',
@@ -36,7 +37,18 @@ const products = {
 function openEnquiry(packageName) {
   const button = document.querySelector('.programme-open[data-package="' + packageName + '"]');
   const dialog = document.getElementById('individual-dialog');
-  if (!button || !dialog) return;
+  if (!button || !dialog) {
+    const url = new URL('/#programmes', location.origin);
+    const currentQuery = new URLSearchParams(location.search);
+    for (const key of ['utm_source','utm_medium','utm_campaign','utm_content']) {
+      const value = currentQuery.get(key);
+      if (value && /^[a-z0-9][a-z0-9_-]{0,63}$/i.test(value)) url.searchParams.set(key, value);
+    }
+    if (locale === 'en') url.searchParams.set('lang', 'en');
+    url.searchParams.set('esp_enquiry', packageName);
+    location.assign(url.href);
+    return;
+  }
   toggle(false);
   button.click();
   const form = dialog.querySelector('form');
@@ -125,10 +137,16 @@ function toggle(open) {
   get('open').setAttribute('aria-expanded',String(open));
   get(open ? 'close' : 'open').focus();
 }
-get('open').onclick = () => toggle(true);
+get('open').onclick = () => {
+  if (!languageChosenInChat) {
+    locale = document.documentElement.lang === 'en' ? 'en' : 'pl';
+    language();
+  }
+  toggle(true);
+};
 get('close').onclick = () => toggle(false);
 get('chat').addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
-get('language').onclick = () => { locale = locale === 'pl' ? 'en' : 'pl'; language(); };
+get('language').onclick = () => { languageChosenInChat = true; locale = locale === 'pl' ? 'en' : 'pl'; language(); };
 root.querySelector('form').addEventListener('submit',async e=>{
   e.preventDefault();
   const input=get('message');
@@ -159,4 +177,12 @@ root.querySelector('form').addEventListener('submit',async e=>{
   } finally { pending.remove(); get('send').disabled=false; }
 });
 language();
+
+const enquiryUrl = new URL(location.href);
+const requestedPackage = enquiryUrl.searchParams.get('esp_enquiry');
+if (document.getElementById('individual-dialog') && ['FLEXIBLE','STANDARD','INTENSIVE'].includes(requestedPackage)) {
+  enquiryUrl.searchParams.delete('esp_enquiry');
+  history.replaceState(history.state, '', enquiryUrl.href);
+  openEnquiry(requestedPackage);
+}
 })();
