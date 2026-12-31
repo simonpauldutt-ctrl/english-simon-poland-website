@@ -54,7 +54,27 @@ const individualDialog=document.getElementById('individual-dialog');const busine
 
 let individualWidget;function renderIndividualTurnstile(){if(!window.turnstile){setTimeout(()=>{if(individualDialog.open)renderIndividualTurnstile()},300);return}if(individualWidget===undefined){individualWidget=turnstile.render('#individual-turnstile',{sitekey:'0x4AAAAAAFprPT9_XqYmJFry',theme:'dark'})}else{turnstile.reset(individualWidget)}}
 
-const enquiryForm=individualDialog.querySelector('form');const enquirySuccess=individualDialog.querySelector('.submission-success');const enquiryError=individualDialog.querySelector('.submission-error');individualDialog.addEventListener('close',()=>{if(!enquirySuccess.hidden){enquiryForm.hidden=false;enquirySuccess.hidden=true;enquiryError.hidden=true}});enquiryForm.addEventListener('submit',async event=>{event.preventDefault();const button=enquiryForm.querySelector('button[type=submit]');enquiryError.hidden=true;button.disabled=true;try{const response=await fetch(enquiryForm.action,{method:'POST',body:enquiryFormData(enquiryForm),headers:{'Accept':'application/json'}});if(!response.ok){enquiryError.textContent=response.status===429?(current==='pl'?'Zbyt wiele zapytań. Spróbuj ponownie za chwilę.':'Too many requests. Please wait a moment and try again.'):(current==='pl'?'Nie udało się wysłać zapytania. Sprawdź weryfikację i spróbuj ponownie.':'Your enquiry could not be sent. Check the verification and try again.');enquiryError.hidden=false;if(individualWidget!==undefined)turnstile.reset(individualWidget);return}enquiryForm.reset();enquiryForm.hidden=true;enquirySuccess.hidden=false;}catch(error){enquiryError.textContent=current==='pl'?'Nie udało się wysłać zapytania. Sprawdź połączenie i spróbuj ponownie.':'Your enquiry could not be sent. Check your connection and try again.';enquiryError.hidden=false;if(individualWidget!==undefined)turnstile.reset(individualWidget)}finally{button.disabled=false}});
+function validIndividualPhone(value) {
+  const phone = value.trim();
+  if (phone.length > 40 || !/^(?:\+|00)?(?:[0-9]|\([0-9]+\))(?:[0-9 .\u00a0\u202f-]|\([0-9]+\))*$/.test(phone)) return false;
+  const international = phone.startsWith('+') || phone.startsWith('00');
+  const digits = phone.replace(/^(?:\+|00)/, '').replace(/\D/g, '');
+  return digits.length >= 7 && digits.length <= 15 && /[1-9]/.test(digits) && (!international || digits[0] !== '0');
+}
+
+const individualPhone = document.getElementById('individual-phone');
+individualPhone.addEventListener('input', () => individualPhone.setCustomValidity(''));
+
+const enquiryForm=individualDialog.querySelector('form');const enquirySuccess=individualDialog.querySelector('.submission-success');const enquiryError=individualDialog.querySelector('.submission-error');individualDialog.addEventListener('close',()=>{if(!enquirySuccess.hidden){enquiryForm.hidden=false;enquirySuccess.hidden=true;enquiryError.hidden=true}});enquiryForm.addEventListener('submit',async event=>{event.preventDefault();
+  if (!validIndividualPhone(individualPhone.value)) {
+    individualPhone.setCustomValidity(current === 'pl'
+      ? 'Wpisz poprawny numer telefonu (od 7 do 15 cyfr, nie licząc prefiksu 00).'
+      : 'Enter a valid phone number (7 to 15 digits, excluding the 00 prefix).');
+    individualPhone.reportValidity();
+    return;
+  }
+  individualPhone.value = individualPhone.value.trim();
+  const button=enquiryForm.querySelector('button[type=submit]');enquiryError.hidden=true;button.disabled=true;try{const response=await fetch(enquiryForm.action,{method:'POST',body:enquiryFormData(enquiryForm),headers:{'Accept':'application/json'}});if(!response.ok){enquiryError.textContent=response.status===429?(current==='pl'?'Zbyt wiele zapytań. Spróbuj ponownie za chwilę.':'Too many requests. Please wait a moment and try again.'):(current==='pl'?'Nie udało się wysłać zapytania. Sprawdź weryfikację i spróbuj ponownie.':'Your enquiry could not be sent. Check the verification and try again.');enquiryError.hidden=false;if(individualWidget!==undefined)turnstile.reset(individualWidget);return}enquiryForm.reset();enquiryForm.hidden=true;enquirySuccess.hidden=false;}catch(error){enquiryError.textContent=current==='pl'?'Nie udało się wysłać zapytania. Sprawdź połączenie i spróbuj ponownie.':'Your enquiry could not be sent. Check your connection and try again.';enquiryError.hidden=false;if(individualWidget!==undefined)turnstile.reset(individualWidget)}finally{button.disabled=false}});
 
 let businessWidget;function renderBusinessTurnstile(){if(!window.turnstile){setTimeout(()=>{if(businessDialog.open)renderBusinessTurnstile()},300);return}if(businessWidget===undefined){businessWidget=turnstile.render('#business-turnstile',{sitekey:'0x4AAAAAAFprPT9_XqYmJFry',theme:'dark'})}else{turnstile.reset(businessWidget)}}
 
