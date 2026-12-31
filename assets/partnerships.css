@@ -75,3 +75,17 @@
 }
 .partnerships-challenge meter::-webkit-meter-optimum-value { background: #edcc91; }
 .partnerships-challenge meter::-moz-meter-bar { background: #edcc91; }
+
+.partnerships-social-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 3vw, 32px);
+  text-align: center;
+}
+.partnerships-social-platform {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-width: 0;
+}
+.partnerships-social-platform > p:last-child { margin-block: 0; }
