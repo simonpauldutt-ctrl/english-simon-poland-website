@@ -124,3 +124,9 @@ header .site-navigation .site-nav-links > a[aria-current] {
   background: #e3c184;
   border-color: #e3c184;
 }
+
+@media (max-width: 500px) {
+  .partnerships-enquiry > .panel { padding: clamp(14px, 5vw, 22px); }
+  .partnerships-enquiry textarea { resize: vertical; }
+  .partnerships-enquiry details { overflow-wrap: anywhere; }
+}

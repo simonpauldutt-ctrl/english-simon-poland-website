@@ -16,7 +16,7 @@ function renderVerification() {
     verificationId = window.turnstile.render(verification, {
       sitekey: '0x4AAAAAAFprPT9_XqYmJFry',
       theme: 'dark',
-      size: 'flexible'
+      size: 'compact'
     });
   } else if (++attempts < 30) {
     setTimeout(renderVerification, 250);
