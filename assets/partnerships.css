@@ -50,3 +50,11 @@
 @media (max-width: 600px) {
   .partnerships-page .partnerships-columns { grid-template-columns: minmax(0, 1fr); }
 }
+
+@media (max-width: 740px) {
+  header .partnerships-nav .partnerships-nav-link {
+    white-space: normal;
+    text-align: center;
+  }
+  html[lang="en"] .partnerships-nav-link span { inline-size: min-content; }
+}

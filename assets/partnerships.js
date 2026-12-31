@@ -45,3 +45,33 @@ form.addEventListener('submit', async event => {
     submit.disabled = false;
   }
 });
+
+const audience = document.querySelector('.partnerships-total')?.closest('section');
+if (audience && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+
+    const language = document.documentElement.lang;
+    const counters = Array.from(audience.querySelectorAll('.partnerships-total strong, .partnerships-count'), element => ({
+      element,
+      finalText: element.textContent,
+      total: Number(element.textContent.replace(/\D/g, ''))
+    }));
+    const format = new Intl.NumberFormat(language === 'pl' ? 'pl-PL' : 'en-GB');
+    let start;
+
+    function countUp(now) {
+      if (document.documentElement.lang !== language) return;
+      start ??= now;
+      const progress = Math.min((now - start) / 650, 1);
+      const eased = 1 - (1 - progress) ** 3;
+      for (const {element, finalText, total} of counters) {
+        element.textContent = progress === 1 ? finalText : format.format(Math.round(total * eased));
+      }
+      if (progress < 1) requestAnimationFrame(countUp);
+    }
+    requestAnimationFrame(countUp);
+  }, {threshold: 0.15});
+  observer.observe(audience);
+}
