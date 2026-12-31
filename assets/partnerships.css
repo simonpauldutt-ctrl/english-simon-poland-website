@@ -1,6 +1,7 @@
 .partnerships-nav .partnerships-nav-link {
   margin-left: 0;
   white-space: nowrap;
+  text-transform: uppercase;
 }
 .partnerships-nav .partnerships-nav-link[aria-current="page"] {
   text-decoration: underline;
