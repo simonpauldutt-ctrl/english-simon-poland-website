@@ -3,10 +3,6 @@
   white-space: nowrap;
   text-transform: uppercase;
 }
-.site-navigation .partnerships-nav-link[aria-current="page"] {
-  text-decoration: underline;
-  text-underline-offset: .3em;
-}
 .partnerships-banner .button { margin-top: 1.5rem; min-height: 44px; }
 .partnerships-story > p { max-width: 70ch; }
 .partnerships-columns { gap: clamp(14px, 3vw, 32px); }
@@ -110,4 +106,21 @@
     white-space: normal;
   }
   html[lang="en"] .site-navigation .partnerships-nav-link span { inline-size: min-content; }
+}
+
+header .site-navigation .site-nav-links > a {
+  color: #e6c47f;
+  background: transparent;
+  border: 1px solid #b9975d;
+}
+@media (hover: hover) {
+  header .site-navigation .site-nav-links > a:hover {
+    color: #f3d9a8;
+    border-color: #f3d9a8;
+  }
+}
+header .site-navigation .site-nav-links > a[aria-current] {
+  color: #080c11;
+  background: #e3c184;
+  border-color: #e3c184;
 }

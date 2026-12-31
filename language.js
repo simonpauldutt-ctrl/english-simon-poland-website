@@ -29,3 +29,13 @@ switcher.addEventListener('click', () => {
   current = current === 'pl' ? 'en' : 'pl';
   applyLanguage();
 });
+
+const localContactTab = document.querySelector('.site-navigation .site-nav-links a[href="#contact"]');
+if (localContactTab) {
+  function markContactTab() {
+    if (location.hash === '#contact') localContactTab.setAttribute('aria-current', 'location');
+    else localContactTab.removeAttribute('aria-current');
+  }
+  markContactTab();
+  window.addEventListener('hashchange', markContactTab);
+}
